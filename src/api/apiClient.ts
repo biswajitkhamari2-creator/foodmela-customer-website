@@ -7,7 +7,7 @@ import { collection, doc, setDoc, getDocs, getDoc, query, where, orderBy, server
 const BASE_URL = (
   import.meta.env.VITE_BACKEND_URL ||
   import.meta.env.VITE_API_BASE_URL ||
-  'http://157.20.182.95:8082'
+  'https://foodmela.online'
 ).replace(/\/$/, '');
 
 // ══════════════════════════════════════════════════════════════════════════

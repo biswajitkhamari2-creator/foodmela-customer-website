@@ -113,6 +113,12 @@ export default function Header() {
             >
               Gold Pass
             </button>
+            <button
+              onClick={() => { playNotificationSound('click'); setActiveTab('careers'); }}
+              className={`hover:text-orange-500 transition-colors whitespace-nowrap ${activeTab === 'careers' ? 'text-orange-500 dark:text-orange-400' : ''}`}
+            >
+              Careers
+            </button>
           </nav>
 
           {/* Zone 3: Interactive Action Controls */}

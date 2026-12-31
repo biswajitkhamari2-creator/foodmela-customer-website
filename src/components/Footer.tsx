@@ -160,6 +160,8 @@ export default function Footer() {
             <span>·</span>
             <a href="/contact.html" target="_blank" rel="noreferrer" className="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline">Contact &amp; Grievance</a>
             <span>·</span>
+            <button type="button" onClick={() => { playNotificationSound('click'); setActiveTab('careers'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline">Careers</button>
+            <span>·</span>
             <a href="/refund.html" target="_blank" rel="noreferrer" className="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline">Refund Policy</a>
             <span>·</span>
             <a href="/shipping.html" target="_blank" rel="noreferrer" className="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline">Shipping Policy</a>

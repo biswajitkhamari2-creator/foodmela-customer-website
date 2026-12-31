@@ -136,8 +136,8 @@ interface AppContextType {
   setDarkMode: (d: boolean) => void;
 
   // Navigation State
-  activeTab: 'home' | 'search' | 'orders' | 'profile' | 'cart';
-  setActiveTab: (tab: 'home' | 'search' | 'orders' | 'profile' | 'cart') => void;
+  activeTab: 'home' | 'search' | 'orders' | 'profile' | 'cart' | 'careers';
+  setActiveTab: (tab: 'home' | 'search' | 'orders' | 'profile' | 'cart' | 'careers') => void;
 
   // Policy Modal
   selectedPolicy: string | null;
@@ -228,7 +228,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedPolicy, setSelectedPolicy] = useState<string | null>(null);
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'home' | 'search' | 'orders' | 'profile' | 'cart'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'search' | 'orders' | 'profile' | 'cart' | 'careers'>('home');
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [activeOrder, setActiveOrder] = useState<Order | null>(null);
   const [pastOrders, setPastOrders] = useState<Order[]>([]);

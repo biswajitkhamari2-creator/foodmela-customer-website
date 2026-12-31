@@ -16,9 +16,10 @@ import LiveTracker from './components/LiveTracker';
 import ProfileView from './components/ProfileView';
 import SearchTab from './components/SearchTab';
 import PolicyModal from './components/PolicyModal';
+import CareersPage from './components/CareersPage';
 import NoticeBoardBanner from './components/NoticeBoardBanner';
 import Footer from './components/Footer';
-import { Compass, Search, ShoppingBag, User, Home, Sparkles, Lock, ArrowRight, ShieldCheck, Phone, Smartphone, Mail } from 'lucide-react';
+import { Compass, Search, ShoppingBag, User, Home, Sparkles, Lock, ArrowRight, ShieldCheck, Phone, Smartphone, Mail, Briefcase } from 'lucide-react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from './firebase';
 import { apiClient } from './api/apiClient';
@@ -30,6 +31,10 @@ function MaintenanceGate({ children }: { children: React.ReactNode }) {
 
 function AppContent() {
   const { activeTab, setActiveTab, user, itemCount, setCartDrawerOpen, setShowLoginModal, clearCart, refreshOrders, setSelectedPolicy } = useApp();
+  // Direct address: foodmela.online/careers opens the Careers tab.
+  React.useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/careers') setActiveTab('careers');
+  }, []);
   const [paymentNotice, setPaymentNotice] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -43,7 +48,7 @@ function AppContent() {
       if (policy) setSelectedPolicy(policy);
 
       if (path === '/admin' || path.startsWith('/admin/')) {
-        window.location.href = 'http://157.20.182.95:8084';
+        window.location.href = 'https://foodmela.online/admin/';
         return;
       }
 
@@ -104,6 +109,8 @@ function AppContent() {
     }
 
     switch (activeTab) {
+      case 'careers':
+        return <CareersPage />;
       case 'home':
         return (
           <div className="space-y-8">
@@ -242,6 +249,7 @@ function AppContent() {
           { id: 'search', label: 'Search', icon: <Search className="w-5 h-5" /> },
           { id: 'orders', label: 'Orders & Live', icon: <Compass className="w-5 h-5" /> },
           { id: 'profile', label: 'Profile', icon: <User className="w-5 h-5" /> },
+          { id: 'careers', label: 'Careers', icon: <Briefcase className="w-5 h-5" /> },
         ].map((tab) => {
           const isActive = activeTab === tab.id;
           return (
